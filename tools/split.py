@@ -43,6 +43,7 @@ for f, own in [(glob.glob(RAW+'/06*/KC0324C.ctl')[0],'KC0324'), (glob.glob(RAW+'
 def fmt(name,N,E,style):
     if style=='tab': return f'{name}\t{N:.3f} \t{E:.3f} '
     return f'{name:<8} {N:.3f} {E:.3f}'
+NAMEFIX = {'1049.1820':'1049.18','1050.1820':'1050.18'}  # 使用者確認
 recs=[]   # dict per point
 for f in sorted(glob.glob(RAW+'/07*/通霄所-*')):
     if f.lower().endswith('.lin'): continue
@@ -56,7 +57,7 @@ for f in sorted(glob.glob(RAW+'/07*/通霄所-*')):
         r=dict(src=fn,name=name,new=name,E=E,N=N,line=l,style=style,act=None)
         toks=l.split()
         if toks[0]!=name or len(toks) not in (3,4):
-            r['new']=re.sub(r'\s+','',name); r['line']=fmt(r['new'],N,E,style); r['act']=('格式修正',f'原始行：{l.strip()}')
+            r['new']=NAMEFIX.get(name, re.sub(r'\s+','',name)); r['line']=fmt(r['new'],N,E,style); r['act']=('格式修正',f'原始行：{l.strip()}')
         secs,d,st=assign(E,N,own); r['secs']=secs
         recs.append(r); log.append((fn,name,'、'.join(secs),round(d,1),st))
 def ipart(n):
